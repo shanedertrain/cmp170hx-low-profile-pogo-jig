@@ -117,23 +117,27 @@ def rounded_rect_y(S, body, w, y0, y1, r, z0, h, first=True, pfx='R'):
         S.cyl(body, f'{pfx}_{cname}', r, h, [cx, cy, z0], op='join')
 
 
-def add_jig(S, body='PogoJig_v2', z_shift=0.0):
-    """Build the complete one-piece level low-profile jig (Z = 3.0..8.2 mm slab + 4x integrated 3.0 mm spacers).
-    Installed GPU PCB frame and print bed frame are identical (z_shift = 0.0)!
+def add_jig(S, body='PogoJig_v2', z_shift=0.0, include_bottom_spacers=True):
+    """Build the complete level low-profile jig (Z_pcb = 3.0..8.2 mm slab + 2.0 mm top M2.5x12 bosses).
+    - include_bottom_spacers=True (default): integrates the 4x 3.0 mm bottom spacers (Z_pcb = 0.0..10.2 mm).
+    - include_bottom_spacers=False: flat underside at Z_pcb = 3.0 mm; pair with z_shift=-SPACER_H so it sits
+      dead flat on Z_print = 0.0 mm for 100% support-free printing with 4x separate BottomSpacer_3p0!
     """
-    z_cradle = CRADLE_Z0 + z_shift       # 3.0
-    z_pcb = 0.0 + z_shift                # 0.0
-    z_plate0 = SPACER_H + z_shift        # 3.0
-    z_ledge = z_plate0 + LEDGE_REL       # 6.0
-    z_plate1 = z_plate0 + DECK_T         # 8.2
+    z_cradle = CRADLE_Z0 + z_shift       # 3.0 installed (0.0 for support-free print)
+    z_pcb = 0.0 + z_shift                # 0.0 installed (-3.0 for support-free print)
+    z_plate0 = SPACER_H + z_shift        # 3.0 installed (0.0 for support-free print)
+    z_ledge = z_plate0 + LEDGE_REL       # 6.0 installed (3.0 for support-free print)
+    z_plate1 = z_plate0 + DECK_T         # 8.2 installed (5.2 for support-free print)
 
-    # 1. Single completely level continuous 5.20 mm slab (Y = -37.0..94.154 mm, Z = 3.00..8.20 mm!)
+    # 1. Single completely level continuous 5.20 mm slab (Y = -37.0..94.154 mm, Z = z_plate0..z_plate1!)
     rounded_rect_y(S, body, W, WING_Y0, L, R_CORNER, z_plate0, DECK_T, first=True, pfx='Slab')
 
-    # 2. 4x INTEGRATED corner screw columns: 3.00 mm bottom spacer + 5.20 mm slab + 2.00 mm top M2.5x12 boss!
-    col_h = SPACER_H + DECK_T + TOP_BOSS_H  # 10.20 mm total clamped thickness for M2.5 x 12 mm screws!
+    # 2. 4x corner screw columns (integrated 3.0 mm bottom spacer + 5.2 mm slab + 2.0 mm top M2.5x12 boss,
+    #    OR flat-bottom 5.2 mm slab + 2.0 mm top boss when include_bottom_spacers=False!)
+    col_z0 = z_pcb if include_bottom_spacers else z_plate0
+    col_h = (SPACER_H if include_bottom_spacers else 0.0) + DECK_T + TOP_BOSS_H
     for cname, cx, cy in CORNERS:
-        S.cyl(body, f'CornerCol_{cname}', SPACER_OD / 2.0, col_h, [cx, cy, z_pcb], op='join')
+        S.cyl(body, f'CornerCol_{cname}', SPACER_OD / 2.0, col_h, [cx, cy, col_z0], op='join')
 
     # 3. Cut 4 edge scallops to clear CMP 170HX X-bracket heatsink screws completely
     for xname, sx, sy, sr in XSCREW_SCALLOPS:
@@ -185,40 +189,21 @@ def add_jig(S, body='PogoJig_v2', z_shift=0.0):
         rx = x_pin0 - k * 2.54
         S.box(body, rname, [ridge_w, ylen, ridge_h], [rx - ridge_w / 2.0, y0, z_rim], op='join')
 
-    # 9. Cut 4 corner M2.5 mounting holes through entire integrated screw columns (Z = 0.00..10.20 mm)!
+    # 9. Cut 4 corner M2.5 mounting holes through entire corner screw columns!
     for cname, cx, cy in CORNERS:
-        S.cyl(body, f'M25_{cname}', M25_HOLE_D / 2.0, col_h + 2.0, [cx, cy, z_pcb - 1.0], op='cut')
+        S.cyl(body, f'M25_{cname}', M25_HOLE_D / 2.0, col_h + 2.0, [cx, cy, col_z0 - 1.0], op='cut')
 
-    # 10. Cut 5 stepped pogo-pin holes (widening upward: Ø1.72 bore Z=3..6, Ø2.50 glue well Z=6..8.2)
+    # 10. Cut 5 stepped pogo-pin holes (widening upward: Ø1.78 bore Z_pcb=3..6, Ø2.50 flange pocket Z_pcb=6..8.2)
     for pname, px, py in PINS:
         S.cyl(body, f'Bore_{pname}', PIN_BORE_D / 2.0, DECK_T + 2.0, [px, py, z_plate0 - 1.0], op='cut')
         S.cyl(body, f'CB_{pname}',   FLANGE_CB_D / 2.0, DECK_T - LEDGE_REL + 1.0, [px, py, z_ledge], op='cut')
 
 
-def build():
-    EXPORT.mkdir(parents=True, exist_ok=True)
-    S = Script()
-
-    # 1. One-piece level low-profile jig (zero loose spacers/washers — bottom spacers + top M2.5x12 bosses integrated!)
-    add_jig(S, 'PogoJig_v2', z_shift=0.0)
-
-    # 2. PinFitGauge (5 test holes Ø1.60..1.85 mm with flange ledges)
-    gx0, gy0 = 80.0, 22.0
-    gw, gl, gh = 38.0, 10.0, 4.4
-    S.box('PinFitGauge', 'Bar', [gw, gl, gh], [gx0, gy0, 0.0], first=True)
-    S.box('PinFitGauge', 'Notch', [2.0, 2.0, gh + 2.0], [gx0 - 0.5, gy0 + gl - 1.5, -1.0], op='cut')
-    for i, d in enumerate(GAUGE_DIAMS):
-        hx = gx0 + 5.5 + i * 6.75
-        hy = gy0 + gl / 2.0
-        S.cyl('PinFitGauge', f'Bore_{i}', d / 2.0, gh + 2.0, [hx, hy, -1.0], op='cut')
-        S.cyl('PinFitGauge', f'CB_{i}', FLANGE_CB_D / 2.0, 1.80, [hx, hy, gh - 1.60], op='cut')
-
-    all_bodies = ['PogoJig_v2', 'PinFitGauge']
+def _export_and_verify(S, out_sc, all_bodies):
     for bname in all_bodies:
         S.add('file.export', path=str(EXPORT / f'{bname}.stl'), bodies=[bname], format='stl')
 
     script_json = HERE / 'build_script.json'
-    out_sc = HERE / 'CMP_Pogo_v2.sc'
     S.run(script_json, out_sc)
     script_json.unlink(missing_ok=True)
 
@@ -230,7 +215,7 @@ def build():
         closed = b.get('closed')
         bb = b.get('bbox') or b.get('bounding_box')
         vol_s = f"{vol:.2f}" if isinstance(vol, (int, float)) else str(vol)
-        print(f"  {bname:15s}: closed={closed} vol={vol_s} mm^3 bbox={bb}")
+        print(f"  {bname:24s}: closed={closed} vol={vol_s} mm^3 bbox={bb}")
         assert closed is True, f"Open body {bname}: {b}"
 
     for bname in all_bodies:
@@ -242,7 +227,38 @@ def build():
         arr = np.frombuffer(data[84:84 + 50 * ntri], dtype=dt)
         pts = np.concatenate([arr['v0'], arr['v1'], arr['v2']], axis=0)
         sz = pts.max(axis=0) - pts.min(axis=0)
-        print(f"  STL {bname:15s}: {ntri:5d} tris, size=({sz[0]:.3f}, {sz[1]:.3f}, {sz[2]:.3f}) mm")
+        print(f"  STL {bname:24s}: {ntri:5d} tris, size=({sz[0]:.3f}, {sz[1]:.3f}, {sz[2]:.3f}) mm")
+
+
+def build():
+    EXPORT.mkdir(parents=True, exist_ok=True)
+
+    # --- Variant A: One-piece jig with integrated 3.0 mm bottom spacers (needs 3 mm build-plate supports) ---
+    S = Script()
+    add_jig(S, 'PogoJig_v2', z_shift=0.0, include_bottom_spacers=True)
+
+    # PinFitGauge (5 test holes Ø1.60..1.85 mm with flange ledges)
+    gx0, gy0 = 80.0, 22.0
+    gw, gl, gh = 38.0, 10.0, 4.4
+    S.box('PinFitGauge', 'Bar', [gw, gl, gh], [gx0, gy0, 0.0], first=True)
+    S.box('PinFitGauge', 'Notch', [2.0, 2.0, gh + 2.0], [gx0 - 0.5, gy0 + gl - 1.5, -1.0], op='cut')
+    for i, d in enumerate(GAUGE_DIAMS):
+        hx = gx0 + 5.5 + i * 6.75
+        hy = gy0 + gl / 2.0
+        S.cyl('PinFitGauge', f'Bore_{i}', d / 2.0, gh + 2.0, [hx, hy, -1.0], op='cut')
+        S.cyl('PinFitGauge', f'CB_{i}', FLANGE_CB_D / 2.0, 1.80, [hx, hy, gh - 1.60], op='cut')
+
+    _export_and_verify(S, HERE / 'CMP_Pogo_v2.sc', ['PogoJig_v2', 'PinFitGauge'])
+
+    # --- Variant B: 100% Support-Free jig (flat Z=0 bottom) + separate 3.0 mm BottomSpacer_3p0 ---
+    S_sf = Script()
+    add_jig(S_sf, 'PogoJig_v2_SupportFree', z_shift=-SPACER_H, include_bottom_spacers=False)
+
+    # Separate 3.00 mm bottom corner spacer (print 4x flat on bed, zero supports!)
+    S_sf.cyl('BottomSpacer_3p0', 'Body', SPACER_OD / 2.0, SPACER_H, [80.0, 10.0, 0.0], first=True)
+    S_sf.cyl('BottomSpacer_3p0', 'Hole', M25_HOLE_D / 2.0, SPACER_H + 2.0, [80.0, 10.0, -1.0], op='cut')
+
+    _export_and_verify(S_sf, HERE / 'CMP_Pogo_v2_SupportFree.sc', ['PogoJig_v2_SupportFree', 'BottomSpacer_3p0'])
 
 
 if __name__ == '__main__':

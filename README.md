@@ -48,24 +48,37 @@ Seat the Raspberry Pi Pico / Pico 2 W **face-up** (component side UP, micro-USB 
 
 ---
 
+## Two Print Variants Included
+
+Both variants produce the **exact same assembled geometry** (`< 13 mm` cooler clearance, `Z = 6.0 mm` pogo flange ledges, `10.2 mm` clamped screw stack for `M2.5 × 12 mm` screws):
+
+| Variant | Parts to Print | Supports | H2D Print Time | PETG Used | Best For |
+| --- | --- | --- | ---: | ---: | --- |
+| **One-Piece (Integrated Spacers)** | `1× PogoJig_v2` (+ optional `PinFitGauge`) | `3.0 mm` build-plate-only tree supports under flat bottom | `1h 54m` (`51` layers) | `30.3 g` | Zero loose spacers during card installation |
+| **Support-Free (Separate Spacers)** | `1× PogoJig_v2_SupportFree` + `4× BottomSpacer_3p0` (+ optional `PinFitGauge`) | **None (`0` supports)** | **`1h 00m`** (`36` layers) | **`22.0 g`** | **~48% faster, ~28% less filament, zero support removal** |
+
+---
+
 ## 3D Printing Recommendations
 
 - **Material:** PETG (preferred over PLA for GPU thermal resistance).
-- **Orientation:** Right-side up (`Z = 0.0` = bottom of the four integrated `3.0 mm` corner spacers).
-- **Settings (verified in [prints/CMP_Pogo_v2_PETG.3mf](prints/CMP_Pogo_v2_PETG.3mf) for Bambu Lab H2D 0.4 mm nozzle):**
+- **Settings (verified in both `.3mf` plates for Bambu Lab H2D 0.4 mm nozzle):**
   - `0.20 mm` layer height, **4 wall loops**, **20% gyroid** infill, **Arachne** wall generator.
-  - **Supports:** `tree(auto)`, **build-plate only**. All support extrusions terminate at `Z = 2.80 mm` beneath the uniform `Z = 3.00 mm` underside — the top pogo glue wells, Pico snap pegs, header floor slots, and wire-marker ridges print 100% support-free.
-  - Slice time/weight on H2D: ~`1h 54m`, ~`30.3 g` PETG (`PogoJig_v2` + `PinFitGauge`).
+  - **One-Piece plate ([prints/CMP_Pogo_v2_PETG.3mf](prints/CMP_Pogo_v2_PETG.3mf)):** `tree(auto)` **build-plate only** (`Z = 0.20..2.80 mm` strictly under the `Z = 3.00 mm` slab underside; all top bores, pegs, header slots, and ridges print support-free).
+  - **Support-Free plate ([prints/CMP_Pogo_v2_SupportFree_PETG.3mf](prints/CMP_Pogo_v2_SupportFree_PETG.3mf)):** **Supports OFF** — the flat underside of `PogoJig_v2_SupportFree` and all `4× BottomSpacer_3p0` sit dead flat on `Z = 0.0 mm`.
 
 ---
 
 ## Repository Contents
 
-- [`stl/PogoJig_v2.stl`](stl/PogoJig_v2.stl) — Main one-piece low-profile pogo jig (`62.5 × 131.3 × 10.2 mm`)
+- [`stl/PogoJig_v2.stl`](stl/PogoJig_v2.stl) — One-piece jig with integrated `3.0 mm` bottom spacers (`62.5 × 131.3 × 10.2 mm`)
+- [`stl/PogoJig_v2_SupportFree.stl`](stl/PogoJig_v2_SupportFree.stl) — Support-free flat-bottom jig (`62.5 × 131.3 × 7.2 mm`, keeps integrated `2.0 mm` top `M2.5 × 12` bosses)
+- [`stl/BottomSpacer_3p0.stl`](stl/BottomSpacer_3p0.stl) — Separate `Ø6.4 × 3.0 mm` bottom corner spacer (print `4×` for the support-free variant)
 - [`stl/PinFitGauge.stl`](stl/PinFitGauge.stl) — 5-hole (`Ø1.60–1.85 mm`) pogo barrel fit test strip
-- [`prints/CMP_Pogo_v2_PETG.3mf`](prints/CMP_Pogo_v2_PETG.3mf) — Ready-to-print OrcaSlicer / Bambu Lab H2D PETG plate
-- [`cad/CMP_Pogo_v2.sc`](cad/CMP_Pogo_v2.sc) & [`cad/CMP_Pogo_v2_FullCard_Mockup.sc`](cad/CMP_Pogo_v2_FullCard_Mockup.sc) — Native SolidCraft CAD files
-- [`cad/build.py`](cad/build.py) & [`cad/build_full_card_mockup.py`](cad/build_full_card_mockup.py) — Parametric SolidCraft Python generators
+- [`prints/CMP_Pogo_v2_PETG.3mf`](prints/CMP_Pogo_v2_PETG.3mf) — Ready-to-print H2D / OrcaSlicer plate (one-piece integrated-spacer variant)
+- [`prints/CMP_Pogo_v2_SupportFree_PETG.3mf`](prints/CMP_Pogo_v2_SupportFree_PETG.3mf) — Ready-to-print H2D / OrcaSlicer plate (**support-free** variant with `4× BottomSpacer_3p0`)
+- [`cad/CMP_Pogo_v2.sc`](cad/CMP_Pogo_v2.sc), [`cad/CMP_Pogo_v2_SupportFree.sc`](cad/CMP_Pogo_v2_SupportFree.sc), [`cad/CMP_Pogo_v2_FullCard_Mockup.sc`](cad/CMP_Pogo_v2_FullCard_Mockup.sc) — Native SolidCraft CAD files
+- [`cad/build.py`](cad/build.py) & [`cad/build_full_card_mockup.py`](cad/build_full_card_mockup.py) — Parametric SolidCraft Python generators (builds both variants)
 - [`docs/`](docs/) — High-resolution assembly and clearance demonstration renders
 
 ---
