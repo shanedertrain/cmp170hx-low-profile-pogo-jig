@@ -8,8 +8,8 @@ A single-piece, low-profile (`< 13 mm` total installed height) 3D-printable pogo
 
 - **Strict `< 13 mm` vertical clearance everywhere** — one completely level `5.2 mm` slab (`Z = 3.0..8.2 mm`) with integrated `M2.5 × 12 mm` screw bosses (`12.0 mm` installed screw head height), taut direct soldered wires (`≤ 11.8 mm`), and a face-up Pico 2 W cradle extending past the NVLink edge.
 - **One single printed piece, zero loose hardware** — all `4×` bottom `3.0 mm` standoffs and `4×` top `2.0 mm` `M2.5 × 12 mm` screw bosses are integrated directly into the corner columns (`Z = 0.0..10.2 mm`, `1.8 mm` thread protrusion into the CMP 170HX heatsink inserts).
-- **Face-up Raspberry Pi Pico / Pico 2 W snap-peg cradle** — `4×` `Ø2.00 mm` press-fit alignment pegs on exact `47.00 × 11.40 mm` Pico mounting centers, `2×` bottom header through-slots (`3.00 × 51.80 mm`) so pre-soldered downward-pointing male headers drop cleanly past the NVLink edge, an open `12.0 mm` right-end micro-USB notch, and `5×` raised wire-marker ridges matched to the face-up pinout.
-- **Designed for `9.5 mm` flanged pogo pins** — `Ø1.72 mm` vertical barrel guide bores (`Z = 3.0..6.0 mm`), flat internal flange ledges at `Z = 6.00 mm` (`1.00 mm` nominal spring compression), and `Ø2.50 mm` top counterbore glue wells (`Z = 6.0..8.2 mm`).
+- **Face-up Raspberry Pi Pico / Pico 2 W snap-peg cradle** — `4×` tightened `Ø2.12 mm` press-fit alignment pegs (with `0.35 mm` tapered lead-in tips) on exact `47.00 × 11.40 mm` Pico mounting centers, `2×` bottom header through-slots (`3.00 × 51.80 mm`) so pre-soldered downward-pointing male headers drop cleanly past the NVLink edge, an open `12.0 mm` right-end micro-USB notch, and `5×` raised wire-marker ridges matched to the face-up pinout.
+- **Designed for `9.5 mm` flanged pogo pins (no glue needed in PETG!)** — `Ø1.78 mm` vertical press-fit barrel guide bores (`Z = 3.0..6.0 mm`, verified on Bambu H2D PETG coupon), flat internal flange ledges at `Z = 6.00 mm` (`1.00 mm` nominal spring compression), and `Ø2.50 mm` top counterbore flange pockets (`Z = 6.0..8.2 mm`).
 - **Clearance & inspection built in** — `4×` edge scallops (`R4.5–5.0 mm`) clear the CMP 170HX X-bracket heatsink screws, and `2×` large sighting windows let you visually verify every pogo tip on its pad/via before power-on.
 - **Included `PinFitGauge.stl`** — quick 5-hole (`Ø1.60, 1.65, 1.72, 1.78, 1.85 mm`) test coupon to check your printer's PETG press-fit tolerance before printing or gluing pins.
 
@@ -28,7 +28,7 @@ A single-piece, low-profile (`< 13 mm` total installed height) 3D-printable pogo
 | 4 | `M2.5 × 12 mm` machine screws | Clamps the `10.2 mm` integrated corner columns with `1.8 mm` engagement; heads sit at `12.0 mm` |
 | 1 | Raspberry Pi Pico / Pico 2 / Pico 2 W | Standard `2×20` pre-soldered straight male headers pointing **down** |
 | ~50 cm | `28–30 AWG` hookup wire | Soldered tautly from the pogo tails straight to the top header joints |
-| — | Thin CA / superglue | One small drop in each `Ø2.50 mm` top counterbore well to lock the pogo flange |
+| — | Thin CA / superglue *(optional)* | Optional retention drop in each `Ø2.50 mm` flange pocket — `Ø1.78 mm` bores already press-fit tightly in PETG without glue |
 
 ---
 

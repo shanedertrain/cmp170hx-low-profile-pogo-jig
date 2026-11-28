@@ -15,14 +15,14 @@ Installed & Print Z coordinates are IDENTICAL (Z = Z_pcb = Z_print, GPU rear PCB
           - 5.20 mm through deck   (Z = 3.00..8.20 mm)
           - 2.00 mm top M2.5x12 bosses (Z = 8.20..10.20 mm -> M2.5 x 12 mm screw heads at 12.0 mm < 13.0 mm!)
       * Clears all 3 NVLink gold fingers (Y = -8..-2, Z = -1.6..0.0) by 3.0 mm vertically!
-      * 5x stepped pogo holes: Ø1.72 mm barrel guide (Z = 3.0..6.0), flat flange ledge (Z = 6.0 mm -> 1.00 mm
-        nominal compression), Ø2.50 mm glue well (Z = 6.0..8.2 mm)
+      * 5x stepped pogo holes: Ø1.78 mm no-glue press-fit barrel guide (Z = 3.0..6.0), flat flange ledge
+        (Z = 6.0 mm -> 1.00 mm nominal compression), Ø2.50 mm flange pocket (Z = 6.0..8.2 mm)
       * 4x X-bracket screw edge scallops (R4.5-5.0 mm) + 2 large sighting windows
   - Integrated FACE-UP Pico 2 W cradle inside the level slab (Y = -37.0..-10.5 mm, Z = 3.00..8.20 mm):
       * Floor: Z = 3.00..5.00 mm (2.00 mm thick) with 2x bottom header through-slots (3.00 x 51.80 mm at
         Y = PICO_CY +/- 8.89 mm) so downward 8.5 mm male headers pass cleanly to Z = -2.7 mm
       * 4x corner standoffs: Z = 5.00..5.80 mm (0.80 mm underside PCB clearance)
-      * 4x exact Case.stl Ø2.00 mm press-fit pegs: Z = 5.80..7.40 mm (47.00 x 11.40 mm spacing)
+      * 4x tightened Ø2.12 mm press-fit pegs (Z = 5.80..7.35 mm + 0.35 mm tapered tip to 7.70 mm, 47.00 x 11.40 mm spacing)
       * Face-up Pico 2 W PCB sits at Z = 5.80..6.80 mm; top solder joints at Z = 6.80..8.30 mm;
         micro-USB port at Z = 6.80..9.60 mm (12.0 mm right-end USB notch dipped to Z = 4.00 mm clears
         up to an 8.4 mm thick USB plug while keeping <= 12.0 mm top clearance under 13.0 mm screen!)
@@ -76,8 +76,8 @@ PINS = [
     ('P5_GND',      57.100, 50.120),
 ]
 
-PIN_BORE_D = 1.72     # snug push-fit guide for Ø1.50 mm barrel (+0.22 mm for PETG small-hole shrinkage)
-FLANGE_CB_D = 2.50    # counterbore / superglue well for Ø2.00 x 0.50 mm flange
+PIN_BORE_D = 1.78     # verified no-glue press-fit for Ø1.50 mm barrel in PETG (4th coupon hole from notched corner!)
+FLANGE_CB_D = 2.50    # counterbore / flange pocket for Ø2.00 x 0.50 mm flange (optional CA retention)
 
 # Level NVLink-edge FACE-UP Pico 2 W cradle (integrated directly into the level Z = 3.00..8.20 mm slab!)
 CRADLE_Z0 = SPACER_H  # 3.00 mm — completely level with main pogo deck (zero step!)
@@ -94,8 +94,10 @@ PICO_PEG_DX = 47.00   # exact official Pico & Case.stl mounting hole X span
 PICO_PEG_DY = 11.40   # exact official Pico & Case.stl mounting hole Y span
 PICO_STANDOFF_H = 0.80 # underside clearance above Z=5.0 floor -> face-up Pico PCB at Z = 5.80..6.80 mm!
 PICO_STANDOFF_D = 3.60 # outer chord trimmed cleanly by 3.00 mm header slot (0.69 mm solid shoulder around Ø2.0 peg)
-PICO_PEG_D = 2.00      # exact Case.stl Ø2.00 mm press-fit pegs (owner verified fit!)
-PICO_PEG_H = 1.60      # Z = 5.80..7.40 mm (protrudes 0.6 mm through 1.0 mm Pico PCB, below 8.20 mm top!)
+PICO_PEG_D = 2.12      # tightened press-fit pegs for Ø2.10 mm FR4 Pico mounting holes (+0.12 mm over 2.00 mm!)
+PICO_PEG_H = 1.55      # full-diameter shank Z = 5.80..7.35 mm (+ 0.35 mm tapered lead-in tip to Z = 7.70 mm!)
+PICO_PEG_TIP_H = 0.35  # tapered lead-in frustum (Ø2.12 -> Ø1.80 mm) for easy start without shearing pegs
+PICO_PEG_TIP_D = 1.80
 HDR_ROW_DY = 8.89      # official Pico header row offset (+/- 8.89 mm from PICO_CY)
 HDR_SLOT_LEN = 51.80   # 50.8 mm 20-pin header + 1.0 mm clearance
 HDR_SLOT_W = 3.00      # clears 2.54 mm black header shroud + 0.64 mm downward male pins cleanly
@@ -150,13 +152,15 @@ def add_jig(S, body='PogoJig_v2', z_shift=0.0):
     S.box(body, 'UsbRight',   [W - (cav_x0 + PICO_CAV_X) + 2.0, USB_NOTCH_W, DECK_T + 4.0],
           [cav_x0 + PICO_CAV_X - 0.5, PICO_CY - USB_NOTCH_W / 2.0, USB_NOTCH_Z0 + z_shift], op='cut')
 
-    # 6. Add 4x integral Pico 2 W standoffs + Case.stl exact Ø2.00 mm press-fit pegs inside cradle
+    # 6. Add 4x integral Pico 2 W standoffs + tightened Ø2.12 mm press-fit pegs (with tapered lead-in tip!)
     peg_z_top = z_floor + PICO_STANDOFF_H
     for idx, (sx, sy) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)]):
         px = PICO_CX + sx * (PICO_PEG_DX / 2.0)
         py = PICO_CY + sy * (PICO_PEG_DY / 2.0)
         S.cyl(body, f'Standoff_{idx}', PICO_STANDOFF_D / 2.0, PICO_STANDOFF_H + 0.3, [px, py, z_floor - 0.3], op='join')
         S.cyl(body, f'Peg_{idx}',      PICO_PEG_D / 2.0,      PICO_PEG_H + 0.2,      [px, py, peg_z_top - 0.2], op='join')
+        S.cone(body, f'PegTip_{idx}',  PICO_PEG_D / 2.0, PICO_PEG_TIP_D / 2.0, PICO_PEG_TIP_H,
+               [px, py, peg_z_top + PICO_PEG_H], op='join')
 
     # 7. Cut 2x bottom through-slots through cradle floor (trimming outer standoff edge cleanly) so the
     #    FACE-UP Pico 2 W's pre-soldered downward-pointing male headers drop straight through to Z = -2.7 mm!
