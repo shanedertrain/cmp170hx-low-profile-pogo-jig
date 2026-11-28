@@ -7,7 +7,7 @@ A single-piece, low-profile (`< 13 mm` total installed height) 3D-printable pogo
 ## Highlights
 
 - **Strict `< 13 mm` vertical clearance everywhere** — one completely level `5.2 mm` slab (`Z = 3.0..8.2 mm`) with integrated `M2.5 × 12 mm` screw bosses (`12.0 mm` installed screw head height), taut direct soldered wires (`≤ 11.8 mm`), and a face-up Pico 2 W cradle extending past the NVLink edge.
-- **One single printed piece, zero loose hardware** — all `4×` bottom `3.0 mm` standoffs and `4×` top `2.0 mm` `M2.5 × 12 mm` screw bosses are integrated directly into the corner columns (`Z = 0.0..10.2 mm`, `1.8 mm` thread protrusion into the CMP 170HX heatsink inserts).
+- **Two print options — one-piece OR 100% support-free** — the default `PogoJig_v2` integrates all `4×` bottom `3.0 mm` standoffs and `4×` top `2.0 mm` `M2.5 × 12 mm` screw bosses into one single piece (`Z = 0.0..10.2 mm`, zero loose hardware); an included **support-free alternative** (`PogoJig_v2_SupportFree` + `4× BottomSpacer_3p0`) prints flat with zero supports, ~48% faster and ~28% less filament (see [Two Print Variants Included](#two-print-variants-included)).
 - **Face-up Raspberry Pi Pico / Pico 2 W snap-peg cradle** — `4×` tightened `Ø2.12 mm` press-fit alignment pegs (with `0.35 mm` tapered lead-in tips) on exact `47.00 × 11.40 mm` Pico mounting centers, `2×` bottom header through-slots (`3.00 × 51.80 mm`) so pre-soldered downward-pointing male headers drop cleanly past the NVLink edge, an open `12.0 mm` right-end micro-USB notch, and `5×` raised wire-marker ridges matched to the face-up pinout.
 - **Designed for `9.5 mm` flanged pogo pins (no glue needed in PETG!)** — `Ø1.78 mm` vertical press-fit barrel guide bores (`Z = 3.0..6.0 mm`, verified on Bambu H2D PETG coupon), flat internal flange ledges at `Z = 6.00 mm` (`1.00 mm` nominal spring compression), and `Ø2.50 mm` top counterbore flange pockets (`Z = 6.0..8.2 mm`).
 - **Clearance & inspection built in** — `4×` edge scallops (`R4.5–5.0 mm`) clear the CMP 170HX X-bracket heatsink screws, and `2×` large sighting windows let you visually verify every pogo tip on its pad/via before power-on.
@@ -23,7 +23,7 @@ A single-piece, low-profile (`< 13 mm` total installed height) 3D-printable pogo
 
 | Qty | Item | Notes |
 | --- | --- | --- |
-| 1 | `PogoJig_v2` (3D printed) | Print in **PETG** (or ABS/ASA) — mounts directly over a hot GPU PCB |
+| 1 | `PogoJig_v2` *(or `PogoJig_v2_SupportFree` + `4× BottomSpacer_3p0`)* | Print in **PETG** (or ABS/ASA) — mounts directly over a hot GPU PCB; support-free variant saves time & filament |
 | 5 | `9.5 mm` flanged spring pogo pins | `Ø0.90 × 2.0 mm` plunger, `Ø1.50 × 5.0 mm` barrel, `Ø2.00 × 0.50 mm` flange, `Ø0.90 × 2.0 mm` solder tail |
 | 4 | `M2.5 × 12 mm` machine screws | Clamps the `10.2 mm` integrated corner columns with `1.8 mm` engagement; heads sit at `12.0 mm` |
 | 1 | Raspberry Pi Pico / Pico 2 / Pico 2 W | Standard `2×20` pre-soldered straight male headers pointing **down** |
